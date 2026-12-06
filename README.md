@@ -1,119 +1,41 @@
-# 🦊 Image Classification using CNN
+![ImageClassifier original project banner](docs/assets/banner.svg)
 
-This is a deep learning project built using **TensorFlow** and **Streamlit**, designed to classify images from the **CIFAR-10 dataset** into one of 10 categories such as airplanes, cars, birds, cats, and more.  
+# ImageClassifier
 
-This project demonstrates training a **Convolutional Neural Network** and deploying it as a **web app** using Streamlit.
+A TensorFlow/Keras CIFAR-10 classifier with a Streamlit image-upload interface and a separate training notebook.
 
-You can access the live demo here:
- 👉 [**CIFAR-10 Image Classifier**](https://shadowfox-image-classifier.streamlit.app/) 
+![TensorFlow](docs/assets/badges/tensorflow.svg) ![Streamlit](docs/assets/badges/streamlit.svg) ![Python](docs/assets/badges/python.svg)
 
-## 🚀 Features
+![Historical saved CIFAR-10 training plot](docs/assets/notebook-output.png)
 
-- CNN model trained on the CIFAR-10 dataset  
-- Achieves ~75% accuracy on validation data  
-- Interactive Streamlit web app for real-time image prediction  
-- Clean and minimal UI  
-- Deployed via **Streamlit Cloud**
+*Existing notebook output, not a newly measured result or reproduced accuracy claim.*
 
----
+## What it recognizes
 
-## 🧠 Dataset
+The ten supported labels are airplane, automobile, bird, cat, deer, dog, frog, horse, ship and truck. The app converts an upload to RGB, resizes to 32 × 32, normalizes by 255 and batches it before loading the saved H5 model. A 0.5 confidence cutoff is a UI heuristic, not evidence that other images are detected reliably.
 
-We use the **CIFAR-10** dataset, which contains:
-- **60,000** 32x32 color images  
-- **10 classes** with **6,000 images per class**  
-- Classes: airplane, automobile, bird, cat, deer, dog, frog, horse, ship, truck  
+![ImageClassifier source-based architecture](docs/assets/architecture.svg)
 
----
+*Diagram reflects the current source, not proposed production infrastructure.*
 
-## 🧩 Model Architecture
+## Train and infer separately
 
-A simple CNN built using TensorFlow/Keras:
-- Convolutional layers with ReLU activation  
-- MaxPooling layers  
-- Dropout for regularization  
-- Fully connected Dense layers  
-- Softmax output layer for classification  
+`Image_Tagging_using_TensorFlow.ipynb` loads CIFAR-10 through Keras, augments images, trains a convolutional network with batch normalization/dropout and early stopping, and saves `cifar10_cnn_model.h5`. The notebook reuses the test split for validation and evaluation, so its saved output is not an independent held-out model-selection benchmark. No new accuracy number is claimed.
 
-Trained using **Adam optimizer** and **categorical cross-entropy loss**.
-
----
-
-## 📁 Project Structure
-
-ShadowFox/
-
-│
-
-├── app.py # Streamlit app file
-
-├── model.h5 # Trained CNN model
-
-├── requirements.txt # Dependencies for deployment
-
-├── cifar10_classify.ipynb # Jupyter Notebook for training
-
-├── README.md # Project documentation
-
-└── sample_images/ # Example images (optional)
-
----
-
-## ⚙️ Installation & Setup (Run Locally)
-
-
-Clone the repository:
-```bash
-git clone https://github.com/ShreySharma15/ShadowFox.git
-cd ShadowFox
-```
-   
-Install the dependencies:
-
-```bash
-pip install -r requirements.txt
+```sh
+git clone https://github.com/ShreySharma15/ImageClassifier.git
+cd ImageClassifier
+python -m venv .venv
+# Activate .venv for your shell.
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-Run the Streamlit app:
+Keep the trusted `cifar10_cnn_model.h5` next to `app.py`. The unpinned environment needs compatibility review; Pillow is imported directly but not explicitly listed in requirements. Training also uses notebook tooling. No nginx service or provider key is required.
 
-```bash
-streamlit run app.py
-```
-
-## 🌐 Deployment
-The project is deployed using Streamlit Cloud.
-
----
-
-## 📦 Requirements
-- nginx
-- streamlit
-- tensorflow
-- numpy
-- matplotlib
-- scikit-learn
-
-(These are listed in requirements.txt)
-
----
-
-## 📊 Results
-- Metric	Accuracy
-- Training Accuracy	~72%
-- Validation Accuracy	~75%
-- Test Accuracy	~73%
-
----
-
-## 👨‍💻 Author
-Shrey Sharma
+Bundled `CIFAR-10/` training files are preserved and are not read by the inference app. The portfolio uses the completed sparse source snapshot rather than the incomplete original clone; it did not download the dataset again. The Keras training cell may independently request CIFAR data if executed. No training, inference, model deserialization or dataset download was run for these visuals. A new GUI screenshot was therefore deferred.
 
 
-📍 SRM University, KTR Campus
+## Attribution and verification
 
-🧠 AI/ML Enthusiast | Developer | Innovator
-
-
-GitHub: @ShreySharma15
-
-
+Original author credit: Shrey Sharma. Application source, dependencies, existing assets and licensing are preserved. No new build, model training, dependency installation or provider/database test is claimed by this documentation refresh. [Technology icon notices](docs/assets/badges/THIRD_PARTY_NOTICES.md). No project software licence was added.
