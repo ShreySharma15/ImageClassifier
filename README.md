@@ -10,7 +10,7 @@ You can access the live demo here:
 ## 🚀 Features
 
 - CNN model trained on the CIFAR-10 dataset  
-- Achieves ~75% accuracy on validation data  
+- Includes a training notebook; evaluation depends on its data split and environment
 - Interactive Streamlit web app for real-time image prediction  
 - Clean and minimal UI  
 - Deployed via **Streamlit Cloud**
@@ -41,17 +41,17 @@ Trained using **Adam optimizer** and **categorical cross-entropy loss**.
 
 ## 📁 Project Structure
 
-ShadowFox/
+ImageClassifier/
 
 │
 
 ├── app.py # Streamlit app file
 
-├── model.h5 # Trained CNN model
+├── cifar10_cnn_model.h5 # Required inference model
 
 ├── requirements.txt # Dependencies for deployment
 
-├── cifar10_classify.ipynb # Jupyter Notebook for training
+├── Image_Tagging_using_TensorFlow.ipynb # Training notebook
 
 ├── README.md # Project documentation
 
@@ -64,8 +64,8 @@ ShadowFox/
 
 Clone the repository:
 ```bash
-git clone https://github.com/ShreySharma15/ShadowFox.git
-cd ShadowFox
+git clone https://github.com/ShreySharma15/ImageClassifier.git
+cd ImageClassifier
 ```
    
 Install the dependencies:
@@ -86,7 +86,6 @@ The project is deployed using Streamlit Cloud.
 ---
 
 ## 📦 Requirements
-- nginx
 - streamlit
 - tensorflow
 - numpy
@@ -97,11 +96,12 @@ The project is deployed using Streamlit Cloud.
 
 ---
 
-## 📊 Results
-- Metric	Accuracy
-- Training Accuracy	~72%
-- Validation Accuracy	~75%
-- Test Accuracy	~73%
+## Evaluation status
+
+The earlier README's approximate accuracy figures have not been independently
+reproduced. Run the notebook and record the split, environment and measured
+results before using them as a benchmark. A low softmax confidence threshold
+does not establish that an image is outside the ten supported classes.
 
 ---
 
@@ -116,4 +116,16 @@ Shrey Sharma
 
 GitHub: @ShreySharma15
 
+## Environment and data notes
 
+Use an isolated Python environment for `pip install -r requirements.txt`.
+The requirements are unpinned; TensorFlow/model compatibility is not guaranteed
+across arbitrary versions. The app also imports Pillow directly, but the
+requirements do not declare it explicitly; verify that your environment
+provides it. Dependency pinning/declaration changes are
+reserved for a separately reviewed environment update.
+
+Inference requires `app.py` and `cifar10_cnn_model.h5`; the bundled `CIFAR-10/`
+training batches are not read by the app. They remain tracked to preserve the
+existing training workflow. Keep the model beside `app.py`, and load only
+trusted model files. No nginx service or provider credentials are required.
